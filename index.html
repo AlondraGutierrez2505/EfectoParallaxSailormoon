@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax ejercicio</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f3f3;
+        }
+
+        img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #parallax-container {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 🔽 CAPA FONDO */
+        #layer1 {
+            position: absolute;
+            z-index: 1;
+            /* NOTA: AQUÍ VA TU IMAGEN DE FONDO */
+            background-image: url('imagenes/fondo.jpg');
+
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 🔽 CAPA 2 */
+        #layer2 {
+            position: absolute;
+            z-index: 2;
+            top: 50px;
+            width: 100%;
+        }
+
+        /* 🔽 CAPA 3 */
+        #layer3 {
+            position: absolute;
+            z-index: 3;
+            top: 200px;
+            width: 100%;
+        }
+
+        /* 🔽 CAPA 4 (superior) */
+        #layer4 {
+            position: absolute;
+            z-index: 4;
+            top: 0;
+            width: 100%;
+        }
+
+        .completo {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+        }
+
+        /* 🔽 CONTENIDO */
+        .contenido {
+            padding: 60px 20px;
+            background-color: #ebb9c7d9;
+            text-align: center;
+            min-height: 600px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="parallax-container">
+
+        <div id="layer1"></div>
+
+        <div id="layer2">
+            <!-- 📌 NOTA: AQUÍ VA TU IMAGEN (medio fondo) -->
+            <img src="imagenes/pngwing.com (1).png" alt="Capa 2">
+        </div>
+
+        <div id="layer3">
+            <!-- 📌 NOTA: AQUÍ VA TU IMAGEN (elemento principal) -->
+            <img class="completo" src="imagenes/Sailor-Moon-Logo.png" alt="Capa 3">
+        </div>
+
+        <div id="layer4">
+            <!-- 📌 NOTA: AQUÍ VA TU IMAGEN (frente o decoración) -->
+            <img class="completo" src="imagenes/Sailormoon.png" alt="Capa 4">
+        </div>
+
+    </div>
+
+    <section class="contenido">
+        <h1>Sailor Moon</h1>
+        <p>Sailor Moon es una franquicia de larga trayectoria y comercialmente lucrativa, que se dice que generó 13 mil
+            millones de dólares en ingresos por merchandising para 2014. [ 1 ] En Japón, Sailor Moon se ha convertido
+            desde hace mucho tiempo en patrimonio cultural: Sailor Moon forma parte de la línea 'Cool Japan' en el
+            parque temático Universal Studios Japan en Osaka [ 2 ] [ 3 ] [ 4 ] [ 5 ] y ha sido uno de los 'embajadores
+            culturales' de los Juegos Olímpicos de Tokio 2020 celebrados en 2021, que incluyeron arte original de Naoko
+            Takeuchi para Sailor Moon en el programa oficial de los Juegos Olímpicos. [ 6 ] [ 7 ] [ 8 ]
+
+            La comunidad de fans sigue activa y prosperando después de 30 años..</p>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const layer1 = document.getElementById('layer1');
+            const layer2 = document.getElementById('layer2');
+            const layer3 = document.getElementById('layer3');
+            const layer4 = document.getElementById('layer4');
+            const container = document.getElementById('parallax-container');
+
+            const speed1 = 0.6;
+            const speed2 = 0.03;
+            const speed3 = 0.1;
+            const speed4 = 0.05;
+
+            function updateParallax() {
+                const scrollOffset = container.getBoundingClientRect().top;
+
+                layer1.style.transform = `translate3d(0, ${scrollOffset * speed1}px, 0)`;
+                layer2.style.transform = `translate3d(0, ${scrollOffset * speed2}px, 0)`;
+                layer3.style.transform = `translate3d(0, ${scrollOffset * speed3}px, 0)`;
+                layer4.style.transform = `translate3d(0, ${scrollOffset * speed4}px, 0)`;
+            }
+
+            window.addEventListener('scroll', updateParallax);
+
+            updateParallax();
+        });
+    </script>
+
+</body>
+
+</html>
